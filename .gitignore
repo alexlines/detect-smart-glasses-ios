@@ -1,3 +1,6 @@
+# Xcode workspace (auto-generated, not needed for single-project repos)
+*.xcworkspace/
+
 # Xcode build artefacts
 build/
 DerivedData/
