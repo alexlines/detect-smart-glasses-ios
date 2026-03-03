@@ -26,7 +26,6 @@
 		A001000100000011 /* DetectionListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A000000100000011 /* DetectionListView.swift */; };
 		A001000100000012 /* DetectionRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A000000100000012 /* DetectionRowView.swift */; };
 		A001000100000013 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A000000100000013 /* SettingsView.swift */; };
-		/* Test target build files */
 		A001000200000001 /* MockBLEScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = A000000200000001 /* MockBLEScanner.swift */; };
 		A001000200000002 /* MockAlertCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A000000200000002 /* MockAlertCoordinator.swift */; };
 		A001000200000003 /* MockWatchSessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A000000200000003 /* MockWatchSessionManager.swift */; };
@@ -35,6 +34,16 @@
 		A001000200000006 /* ScanViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A000000200000006 /* ScanViewModelTests.swift */; };
 		A001000200000007 /* WatchSessionManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A000000200000007 /* WatchSessionManagerTests.swift */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A007000200000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A008000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A004000100000001;
+			remoteInfo = BluetoothAdvDetector;
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		A000000100000001 /* BluetoothAdvDetectorApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BluetoothAdvDetectorApp.swift; sourceTree = "<group>"; };
@@ -58,7 +67,6 @@
 		A000000100000013 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		A000000100000099 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A000000100000100 /* BluetoothAdvDetector.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BluetoothAdvDetector.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		/* Test target */
 		A000000200000001 /* MockBLEScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockBLEScanner.swift; sourceTree = "<group>"; };
 		A000000200000002 /* MockAlertCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockAlertCoordinator.swift; sourceTree = "<group>"; };
 		A000000200000003 /* MockWatchSessionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockWatchSessionManager.swift; sourceTree = "<group>"; };
@@ -87,7 +95,7 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		A003000000000001 /* root */ = {
+		A003000000000001 = {
 			isa = PBXGroup;
 			children = (
 				A003000100000001 /* BluetoothAdvDetector */,
@@ -354,16 +362,6 @@
 		};
 /* End PBXTargetDependency section */
 
-/* Begin PBXContainerItemProxy section */
-		A007000200000001 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = A008000000000001 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = A004000100000001;
-			remoteInfo = BluetoothAdvDetector;
-		};
-/* End PBXContainerItemProxy section */
-
 /* Begin XCBuildConfiguration section */
 		A009000000000001 /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -488,6 +486,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 65ATUNESL9;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = BluetoothAdvDetector/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -512,6 +511,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 65ATUNESL9;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = BluetoothAdvDetector/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -596,7 +596,6 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
-
 	};
 	rootObject = A008000000000001 /* Project object */;
 }
