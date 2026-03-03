@@ -4,6 +4,8 @@ An iOS app that scans BLE advertisements in the foreground and alerts you when a
 
 Detection is based on matching the **Company ID** field in manufacturer-specific BLE advertisement data against a curated target list. MAC address randomisation and unstable service UUIDs make company ID + RSSI threshold the most viable detection signal.
 
+> **Inspired by** [yj_nearbyglasses](https://github.com/yjeanrenaud/yj_nearbyglasses) — the original idea for detecting spy glasses via BLE company IDs comes from that project.
+
 ---
 
 ## Requirements
