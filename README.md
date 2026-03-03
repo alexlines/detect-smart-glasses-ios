@@ -1,10 +1,10 @@
 # BluetoothAdvDetector
 
-An iOS app that scans BLE advertisements in the foreground and alerts you when a device from a known spy/hidden-camera glasses manufacturer is detected nearby.
+An iOS app that scans BLE advertisements in the foreground and alerts you when a device from a known smart glasses manufacturer is detected nearby.
 
 Detection is based on matching the **Company ID** field in manufacturer-specific BLE advertisement data against a curated target list. MAC address randomisation and unstable service UUIDs make company ID + RSSI threshold the most viable detection signal.
 
-> **Inspired by** [yj_nearbyglasses](https://github.com/yjeanrenaud/yj_nearbyglasses) — the original idea for detecting spy glasses via BLE company IDs comes from that project.
+> **Inspired by** [yj_nearbyglasses](https://github.com/yjeanrenaud/yj_nearbyglasses) — the original idea for detecting smart glasses via BLE company IDs comes from that project.
 
 ---
 
@@ -23,9 +23,9 @@ Detection is based on matching the **Company ID** field in manufacturer-specific
 
 | Company ID | Notes |
 |------------|-------|
-| `0x01AB` | Spy glasses manufacturer A |
-| `0x058E` | Spy glasses manufacturer B |
-| `0x0D53` | Spy glasses manufacturer C |
+| `0x01AB` | smart eyeglass manufacturer A |
+| `0x058E` | smart eyeglass manufacturer B |
+| `0x0D53` | smart eyeglass manufacturer C |
 
 These are matched against the little-endian Company ID bytes at the start of the `CBAdvertisementDataManufacturerDataKey` data blob, per the Bluetooth SIG spec.
 
@@ -145,7 +145,7 @@ Test coverage:
 
 ## End-to-End Verification
 
-To verify detection on a real device without spy glasses:
+To verify detection on a real device without smart glasses:
 
 1. Install **nRF Connect** (Nordic Semiconductor) on a second iPhone or Android device.
 2. Configure it to advertise with manufacturer-specific data: `AB 01` (company ID `0x01AB`, little-endian) followed by any payload bytes.

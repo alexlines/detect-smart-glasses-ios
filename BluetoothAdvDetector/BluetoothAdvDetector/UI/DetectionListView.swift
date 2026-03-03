@@ -21,7 +21,7 @@ struct DetectionListView: View {
                 ContentUnavailableView(
                     "No Devices Detected",
                     systemImage: "antenna.radiowaves.left.and.right.slash",
-                    description: Text("Start scanning to look for spy camera glasses nearby.")
+                    description: Text("Scan for smart glasses nearby.")
                 )
             } else {
                 List(detections) { device in

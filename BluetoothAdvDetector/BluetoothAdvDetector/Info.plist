@@ -9,7 +9,7 @@
     <key>CFBundleName</key>
     <string>$(PRODUCT_NAME)</string>
     <key>CFBundleDisplayName</key>
-    <string>BLE Spy Detector</string>
+    <string>BLE Smart Glasses Detector</string>
     <key>CFBundlePackageType</key>
     <string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
     <key>CFBundleShortVersionString</key>
@@ -19,7 +19,7 @@
     <key>CFBundleInfoDictionaryVersion</key>
     <string>6.0</string>
     <key>NSBluetoothAlwaysUsageDescription</key>
-    <string>This app scans for Bluetooth advertisements from known spy camera manufacturers to alert you of their presence nearby.</string>
+    <string>This app scans Bluetooth advertisements for smart glasses in the vicinity.</string>
     <key>UILaunchScreen</key>
     <dict/>
 </dict>

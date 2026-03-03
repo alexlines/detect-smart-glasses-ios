@@ -17,7 +17,7 @@ final class AlertCoordinator: NSObject, AlertCoordinatorProtocol {
 
         // 2. Local notification
         let content = UNMutableNotificationContent()
-        content.title = "Spy Device Detected"
+        content.title = "Smart glasses detected"
         content.body = "Company ID \(device.companyID) detected nearby (RSSI \(device.rssi) dBm)"
         content.sound = .default
 

@@ -2,7 +2,7 @@
 
 ## Background
 
-Consumer spy/hidden-camera glasses advertise over BLE and are identifiable by a stable **Company ID** embedded in the manufacturer-specific data field of their advertisement packets. MAC address randomisation makes device tracking unreliable, and service UUIDs are absent or unstable on these devices, so the Company ID + RSSI signal-strength threshold is the most viable detection approach available to a sandboxed iOS app.
+Consumer smart glasses advertise over BLE and are identifiable by a stable **Company ID** embedded in the manufacturer-specific data field of their advertisement packets. MAC address randomisation makes device tracking unreliable, and service UUIDs are absent or unstable on these devices, so the Company ID + RSSI signal-strength threshold is the most viable detection approach available to a sandboxed iOS app.
 
 The plan is structured in two phases. Phase 1 delivers a working foreground scanner with local alerts. Phase 2 adds Apple Watch integration, location saving, and background scanning.
 
@@ -12,9 +12,9 @@ The plan is structured in two phases. Phase 1 delivers a working foreground scan
 
 | Company ID | Description |
 |------------|-------------|
-| `0x01AB` | Spy glasses manufacturer A |
-| `0x058E` | Spy glasses manufacturer B |
-| `0x0D53` | Spy glasses manufacturer C |
+| `0x01AB` | smart eyeglass manufacturer A |
+| `0x058E` | smart eyeglass manufacturer B |
+| `0x0D53` | smart eyeglass manufacturer C |
 
 Company IDs are stored as little-endian 16-bit values in bytes [0:1] of `CBAdvertisementDataManufacturerDataKey` data, per the Bluetooth Core Specification.
 

@@ -46,7 +46,7 @@ struct ContentView: View {
                 }
             }
             .padding()
-            .navigationTitle("BLE Spy Detector")
+            .navigationTitle("BLE smart glasses detector")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Settings") { showSettings = true }
