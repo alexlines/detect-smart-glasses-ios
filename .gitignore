@@ -1,3 +1,6 @@
+# hardware testing 
+test-hardware/xiao-nrf52840/build/
+
 # Xcode workspace (auto-generated, not needed for single-project repos)
 *.xcworkspace/
 

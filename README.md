@@ -52,37 +52,46 @@ These are matched against the little-endian Company ID bytes at the start of the
 ## Project Structure
 
 ```
-BluetoothAdvDetector/
-├── BluetoothAdvDetector.xcodeproj/
-└── BluetoothAdvDetector/                  ← Main app target
-    ├── BluetoothAdvDetectorApp.swift
-    ├── AppDelegate.swift
-    ├── Info.plist
-    ├── Models/
-    │   ├── CompanyID.swift
-    │   ├── DetectedDevice.swift
-    │   └── ScanConfig.swift
-    ├── Parsing/
-    │   └── AdvertisementParser.swift
-    ├── Detection/
-    │   ├── DetectionEngine.swift
-    │   └── DetectionResult.swift
-    ├── BLE/
-    │   ├── BLEScannerDelegate.swift
-    │   ├── BLEScannerProtocol.swift
-    │   └── BLEScanner.swift
-    ├── Alerts/
-    │   └── AlertCoordinator.swift
-    ├── WatchBridge/
-    │   └── WatchSessionManager.swift
-    ├── ViewModel/
-    │   └── ScanViewModel.swift
-    └── UI/
-        ├── ContentView.swift
-        ├── ScanStatusView.swift
-        ├── DetectionListView.swift
-        ├── DetectionRowView.swift
-        └── SettingsView.swift
+bluetooth-adv-detector/
+├── BluetoothAdvDetector/                  ← Xcode project
+│   ├── BluetoothAdvDetector.xcodeproj/
+│   └── BluetoothAdvDetector/              ← Main app target
+│       ├── BluetoothAdvDetectorApp.swift
+│       ├── AppDelegate.swift
+│       ├── Info.plist
+│       ├── Models/
+│       │   ├── CompanyID.swift
+│       │   ├── DetectedDevice.swift
+│       │   └── ScanConfig.swift
+│       ├── Parsing/
+│       │   └── AdvertisementParser.swift
+│       ├── Detection/
+│       │   ├── DetectionEngine.swift
+│       │   └── DetectionResult.swift
+│       ├── BLE/
+│       │   ├── BLEScannerDelegate.swift
+│       │   ├── BLEScannerProtocol.swift
+│       │   └── BLEScanner.swift
+│       ├── Alerts/
+│       │   └── AlertCoordinator.swift
+│       ├── WatchBridge/
+│       │   └── WatchSessionManager.swift
+│       ├── ViewModel/
+│       │   └── ScanViewModel.swift
+│       └── UI/
+│           ├── ContentView.swift
+│           ├── ScanStatusView.swift
+│           ├── DetectionListView.swift
+│           ├── DetectionRowView.swift
+│           └── SettingsView.swift
+└── test-hardware/                         ← BLE test advertisers
+    ├── pico/
+    │   └── ble_adv_test.py                ← MicroPython, Raspberry Pi Pico W
+    └── xiao-nrf52840/                     ← Zephyr C app, Seeed XIAO nRF52840
+        ├── CMakeLists.txt
+        ├── prj.conf
+        └── src/
+            └── main.c
 ```
 
 ---
@@ -145,12 +154,71 @@ Test coverage:
 
 ## End-to-End Verification
 
-To verify detection on a real device without smart glasses:
+### Option A — nRF Connect (no extra hardware)
 
 1. Install **nRF Connect** (Nordic Semiconductor) on a second iPhone or Android device.
 2. Configure it to advertise with manufacturer-specific data: `AB 01` (company ID `0x01AB`, little-endian) followed by any payload bytes.
 3. Run BluetoothAdvDetector on another iPhone within range.
 4. You should see a haptic alert and a notification banner when the advertisement is detected.
+
+### Option B — Raspberry Pi Pico W (`test-hardware/pico/`)
+
+Flash MicroPython onto the Pico W, then copy `ble_adv_test.py` to the board using Thonny or `mpremote`. The script advertises one company ID at a time (edit `COMPANY_ID` at the top to switch between `0x01AB`, `0x058E`, and `0x0D53`).
+
+```
+mpremote cp test-hardware/pico/ble_adv_test.py :main.py
+mpremote run :main.py
+```
+
+### Option C — Seeed XIAO nRF52840 Sense (`test-hardware/xiao-nrf52840/`)
+
+A Zephyr RTOS application that cycles through all three company IDs automatically, advertising each for 5 seconds before switching. The green LED blinks while the device is running. The app will show the advertising device as **Test Device 1**, **Test Device 2**, or **Test Device 3** depending on which company ID is active.
+
+#### Toolchain setup (one-time)
+
+Requires [Homebrew](https://brew.sh), Python (`uv`), and the [Zephyr SDK](https://github.com/zephyrproject-rtos/sdk-ng/releases).
+
+```bash
+# System dependencies
+brew install cmake ninja dtc
+
+# Python environment (from project root)
+uv venv && source .venv/bin/activate
+uv pip install west
+
+# Zephyr workspace (~1.5 GB download)
+west init ~/zephyrproject
+cd ~/zephyrproject && west update && west zephyr-export
+uv pip install -r ~/zephyrproject/zephyr/scripts/requirements.txt
+
+# Zephyr SDK — download macOS arm64 minimal bundle from the releases page above,
+# extract it, then run:
+cd ~/zephyr-sdk-0.17.4 && ./setup.sh -t arm-zephyr-eabi
+```
+
+#### Building
+
+`west build` must be run from inside the Zephyr workspace because west locates the workspace by searching upward for a `.west` directory. Use `-s` to point at the app source:
+
+```bash
+source .venv/bin/activate   # activate venv if not already active
+cd ~/zephyrproject
+west build -b xiao_ble/nrf52840/sense \
+    -s /path/to/bluetooth-adv-detector/test-hardware/xiao-nrf52840/ \
+    --no-sysbuild
+```
+
+After a board target change or other structural change, delete `~/zephyrproject/build` before rebuilding.
+
+#### Flashing
+
+Double-press the reset button — the board mounts as **XIAO-SENSE**. Use `cp` rather than Finder (Finder may report a spurious read/write error even when the copy succeeds, but `cp` works reliably):
+
+```bash
+cp ~/zephyrproject/build/zephyr/zephyr.uf2 /Volumes/XIAO-SENSE/
+```
+
+The drive unmounts automatically and the device reboots into the new firmware. Connect a serial terminal at 115200 baud to see which company ID is currently advertising.
 
 ---
 
