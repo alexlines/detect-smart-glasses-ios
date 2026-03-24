@@ -1,4 +1,4 @@
-# BluetoothAdvDetector — Development Plan
+# Detect Smart Glasses (iOS) — Development Plan
 
 ## Background
 

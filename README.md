@@ -1,10 +1,12 @@
-# BluetoothAdvDetector
+# Detect Smart Glasses (iOS)
 
 An iOS app that scans BLE advertisements in the foreground and alerts you when a device from a known smart glasses manufacturer is detected nearby.
 
 Detection is based on matching the **Company ID** field in manufacturer-specific BLE advertisement data against a curated target list. MAC address randomisation and unstable service UUIDs make company ID + RSSI threshold the most viable detection signal.
 
-> **Inspired by** [yj_nearbyglasses](https://github.com/yjeanrenaud/yj_nearbyglasses) — the original idea for detecting smart glasses via BLE company IDs comes from that project.
+See the hardware section below for testing with a raspberry Pico or nRF52840 if you don't have any smart glasses on hand.
+
+> **Inspired by** [yj_nearbyglasses](https://github.com/yjeanrenaud/yj_nearbyglasses) — the original idea for detecting smart glasses via BLE company IDs comes from that project, which was Android-only so I wanted to create an iOS proof-of-concept. As a poc it works fine but is definitely not ready for primetime and only really works when running in the foreground. 
 
 ---
 
@@ -52,7 +54,7 @@ These are matched against the little-endian Company ID bytes at the start of the
 ## Project Structure
 
 ```
-bluetooth-adv-detector/
+detect-smart-glasses-ios/
 ├── BluetoothAdvDetector/                  ← Xcode project
 │   ├── BluetoothAdvDetector.xcodeproj/
 │   └── BluetoothAdvDetector/              ← Main app target
@@ -178,13 +180,15 @@ A Zephyr RTOS application that cycles through all three company IDs automaticall
 
 Requires [Homebrew](https://brew.sh), Python (`uv`), and the [Zephyr SDK](https://github.com/zephyrproject-rtos/sdk-ng/releases).
 
+> **Note:** The `.venv` and `requirements.txt` in the project root are for the hardware testing components only — they are not needed to build or run the iOS app.
+
 ```bash
 # System dependencies
 brew install cmake ninja dtc
 
 # Python environment (from project root)
 uv venv && source .venv/bin/activate
-uv pip install west
+uv pip install -r requirements.txt
 
 # Zephyr workspace (~1.5 GB download)
 west init ~/zephyrproject
@@ -204,7 +208,7 @@ cd ~/zephyr-sdk-0.17.4 && ./setup.sh -t arm-zephyr-eabi
 source .venv/bin/activate   # activate venv if not already active
 cd ~/zephyrproject
 west build -b xiao_ble/nrf52840/sense \
-    -s /path/to/bluetooth-adv-detector/test-hardware/xiao-nrf52840/ \
+    -s /path/to/detect-smart-glasses-ios/test-hardware/xiao-nrf52840/ \
     --no-sysbuild
 ```
 
