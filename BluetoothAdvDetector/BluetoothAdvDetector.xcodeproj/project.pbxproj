@@ -33,6 +33,7 @@
 		A001000200000005 /* DetectionEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A000000200000005 /* DetectionEngineTests.swift */; };
 		A001000200000006 /* ScanViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A000000200000006 /* ScanViewModelTests.swift */; };
 		A001000200000007 /* WatchSessionManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A000000200000007 /* WatchSessionManagerTests.swift */; };
+		A001000100000014 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A000000100000014 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -66,6 +67,7 @@
 		A000000100000012 /* DetectionRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetectionRowView.swift; sourceTree = "<group>"; };
 		A000000100000013 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		A000000100000099 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A000000100000014 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A000000100000100 /* BluetoothAdvDetector.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BluetoothAdvDetector.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A000000200000001 /* MockBLEScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockBLEScanner.swift; sourceTree = "<group>"; };
 		A000000200000002 /* MockAlertCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockAlertCoordinator.swift; sourceTree = "<group>"; };
@@ -109,6 +111,7 @@
 			children = (
 				A000000100000001 /* BluetoothAdvDetectorApp.swift */,
 				A000000100000002 /* AppDelegate.swift */,
+				A000000100000014 /* Assets.xcassets */,
 				A000000100000099 /* Info.plist */,
 				A003000100000002 /* Models */,
 				A003000100000003 /* Parsing */,
@@ -306,6 +309,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A001000100000014 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -483,7 +487,9 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				"ASSETCATALOG_COMPILER_APPICON_NAME[sdk=iphoneos*]" = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 65ATUNESL9;
@@ -508,7 +514,9 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				"ASSETCATALOG_COMPILER_APPICON_NAME[sdk=iphoneos*]" = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 65ATUNESL9;
